@@ -58,11 +58,20 @@ docker run -d fnndsc/pfcon           \
 
 ## On the metal
 
-### ``pfcon``
+### On remote host
+
+```bash
+./pfioh --forever --httpResponse --createDirsAsNeeded --storeBase /hostFS/storeBase
+rm -fr /tmp/pman ; ./pman --rawmode 1 --http --port 5010 --listeners 12
+```
+
+### On localhost
 
 ```bash
 ./pfcon --forever --httpResponse
 ```
+
+
 
 # Testing the services
 
