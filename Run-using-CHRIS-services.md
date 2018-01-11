@@ -25,7 +25,10 @@ Start the services
 
 ### ``pfioh``
 ```bash
-docker run -d fnndsc/pfioh --forever --httpResponse --createDirsAsNeeded --storeBase /hostFS/storeBase
+docker run -d fnndsc/pfioh           \
+       --forever --httpResponse      \
+       --createDirsAsNeeded          \
+       --storeBase /hostFS/storeBase
 ```
 
 ### ``pman``
