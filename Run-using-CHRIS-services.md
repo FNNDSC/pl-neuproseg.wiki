@@ -38,6 +38,11 @@ docker run -d fnndsc/pman  --rawmode 1 --http --port 5010 --listeners 12
 
 ## On the metal
 
+# Testing the services
+
+## ``pfioh``
+
+
  
 # Running an actual PACS Retrieve
 
