@@ -75,7 +75,10 @@ HOST_IP=fnndsc.childrens.harvard.edu
 ## ``pfioh``
 
 ```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '{  "action": "hello",
+pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd \
+      --httpResponseBodyParse --jsonwrapper 'payload'     \
+      --msg \
+'{  "action": "hello",
     "meta": {
                 "askAbout":     "sysinfo",
                 "echoBack":      "Hi there!"
@@ -86,7 +89,10 @@ pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd --httpResponseBodyPars
 ## ``pman``
 
 ```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '{  "action": "hello",
+pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd \
+      --httpResponseBodyParse --jsonwrapper 'payload'     \
+      --msg \
+'{  "action": "hello",
     "meta": {
                 "askAbout":     "sysinfo",
                 "echoBack":      "Hi there!"\
@@ -99,8 +105,11 @@ pfurl --verb POST --raw --http ${HOST_IP}:5055/api/v1/cmd --httpResponseBodyPars
 Assuming that all services are running and accessible, and assuming we have made a checkout of the ``pl-neuproseg`` repo with test data, 
 
 ```bash
-pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd --httpResponseBodyParse --jsonwrapper 'payload' --msg '
-        {   "action": "coordinate",
+pfurl --verb POST --raw --http ${HOST_IP}:5005/api/v1/cmd \
+      --httpResponseBodyParse --jsonwrapper 'payload'     \
+      --msg \
+'{   
+      "action": "coordinate",
             "threadAction":     true,
             "meta-store": {
                         "meta":         "meta-compute",
