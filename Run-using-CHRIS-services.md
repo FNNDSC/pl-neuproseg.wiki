@@ -1,8 +1,14 @@
-# PACS Retrieve
+# Run pl-neuproseg via CHRIS services
 
 ## Abstract
 
-This page describes how to directly perform a PACS retrieve using `pl-pacsretrieve`.  The operation of Retrieve is a bi-phase approach: query, retrieve. First, a query must be performed on the data -- this generates a result table. The result table is then used by the retrieve phase to perform the actual retrieve.
+This page describes how to run ``pl-neuproseg`` using CHRIS backend services, ``pfcon``, ``pfioh``, and ``pman``.
+
+These services handle different components of the distributed system:
+
+* ``pfcon`` handles overall coordination and control and *must* run locally;
+* ``pfioh`` handles file IO for the compute and is typically run on a remote host (but can of course be run locally, too);
+* ``pman`` handles compute via docker images and is typically run on the same host as ``pfioh``.
 
 ## Preconditions
 
@@ -11,40 +17,24 @@ This page describes how to directly perform a PACS retrieve using `pl-pacsretrie
 ```bash
 export HOST_IP=$(ip route | grep -v docker | awk '{if(NF==11) print $9}')
 ```
+# Starting the services
 
-* Make sure that ``pfdcm`` has been started (see [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm-startup) for more info) and has been setup with a set of PACS hosts.
+## Containerized services
 
-* Set the internal values specifying the remote PACS host according to [here](https://github.com/FNNDSC/pfdcm/wiki/pfdcm----initial-setup---specifying-internal-vars).
+Start the services 
 
-# `pfdcm` initialization
-
-In this example, assume that `pfdcm` has been initialized with
-
+### ``pfioh``
+```bash
+docker run -d fnndsc/pfioh --forever --httpResponse --createDirsAsNeeded --storeBase /hostFS/storeBase
 ```
-pfdcm --forever --httpResponse --startlistener --setPACS '{
-    "orthanc" : {
-        "server_ip": "%HOST_IP",
-        "aet": "CHIPS",
-        "aet_listener": "CHIPS",
-        "aec": "ORTHANC",
-        "server_port": "4242"
-    },
-    "bch" : {
-        "server_ip": "134.174.12.21",
-        "aet": "FNNDSC-CHRIS",
-        "aet_listener": "FNNDSC-CHRIS",
-        "aec": "FNNDSC-CHRIS",
-        "server_port": "104"
-    },
-    "bchdev" : {
-        "server_ip": "134.174.12.21",
-        "aet": "FNNDSC-CHRISDEV",
-        "aet_listener": "FNNDSC-CHRISDEV",
-        "aec": "FNNDSC-CHRIS",
-        "server_port": "104"
-    }
-}'
+
+### ``pman``
+```bash
+docker run -d fnndsc/pman  --rawmode 1 --http --port 5010 --listeners 12
 ```
+
+## On the metal
+
  
 # Running an actual PACS Retrieve
 
